@@ -1,0 +1,27 @@
+---
+import Icon from "./Icon.astro";
+import { contacts } from "../data/content";
+---
+<section id="contacts" class="section field contacts" aria-labelledby="contacts-title">
+  <div class="container contacts__grid">
+    <div class="contacts__lead">
+      <h2 id="contacts-title" class="h2 h2--big">Контакти</h2>
+      <p class="contacts__sub">Запишіться на безоплатне пробне заняття: напишіть або подзвоніть, і ми підберемо курс і зручний час.</p>
+      <a class="btn btn--accent btn--lg" href={contacts.telegram} rel="noopener" target="_blank"><Icon name="telegram" />Написати в Telegram</a>
+    </div>
+    <div class="contacts__data">
+      <ul class="contacts__list">
+        {contacts.phones.map((p) => <li><a class="big-phone" href={p.href}><Icon name="phone" size={22} />{p.label}</a></li>)}
+        <li><a class="contacts__mail" href={`mailto:${contacts.email}`}><Icon name="mail" />{contacts.email}</a></li>
+      </ul>
+      <div class="contacts__where">
+        <p><Icon name="pin" /><span>Онлайн-навчання по всій Україні</span></p>
+        <p><Icon name="pin" /><span>Офлайн-навчання: {contacts.address}</span></p>
+      </div>
+      <ul class="socials" aria-label="Соціальні мережі">
+        <li><a href={contacts.instagram} rel="noopener" target="_blank"><Icon name="instagram" />Instagram</a></li>
+        <li><a href={contacts.facebook} rel="noopener" target="_blank"><Icon name="facebook" />Facebook</a></li>
+      </ul>
+    </div>
+  </div>
+</section>

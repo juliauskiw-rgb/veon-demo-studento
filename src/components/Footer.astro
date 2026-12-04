@@ -1,0 +1,26 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { FUTURE } from "../data/content";
+const cols = [
+  { title: "Навчання", items: ["Усі курси", "IT-табір", "Блог"] },
+  { title: "Академія", items: ["Викладачі", "Наша місія", "Вакансії"] },
+  { title: "Документи", items: ["Договір-оферта", "Політика конфіденційності"] },
+];
+---
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <div class="site-footer__brand">
+      <a class="wordmark" href="#top" aria-label="STUDENTO Academy, на початок сторінки"><span class="wordmark__dot" aria-hidden="true"></span><span>STUDENTO ACADEMY</span></a>
+      <p>Онлайн-академія програмування для дітей, підлітків і дорослих.</p>
+    </div>
+    {cols.map((c) => (
+      <div class="site-footer__col">
+        <p class="site-footer__title">{c.title}</p>
+        <ul>{c.items.map((i) => <li><FutureLink note={FUTURE} class="fl-text">{i}</FutureLink></li>)}</ul>
+      </div>
+    ))}
+  </div>
+  <div class="container site-footer__base">
+    <p>© 2026 STUDENTO Academy</p>
+  </div>
+</footer>

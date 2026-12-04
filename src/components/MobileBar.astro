@@ -1,0 +1,8 @@
+---
+import Icon from "./Icon.astro";
+import { contacts } from "../data/content";
+---
+<div class="action-bar" data-rec="R-007" data-action-bar>
+  <a class="action-bar__btn" href={contacts.phones[0].href}><Icon name="phone" />Подзвонити</a>
+  <a class="action-bar__btn action-bar__btn--tg" href={contacts.telegram} rel="noopener" target="_blank"><Icon name="telegram" />Telegram</a>
+</div>

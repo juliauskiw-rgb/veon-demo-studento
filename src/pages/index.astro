@@ -1,0 +1,49 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Catalog from "../components/Catalog.astro";
+import Trial from "../components/Trial.astro";
+import Format from "../components/Format.astro";
+import Team from "../components/Team.astro";
+import Mission from "../components/Mission.astro";
+import Faq from "../components/Faq.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import MobileBar from "../components/MobileBar.astro";
+import { contacts, faq } from "../data/content";
+
+const org = {
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  name: "STUDENTO Academy",
+  telephone: contacts.phones.map((p) => p.href.replace("tel:", "")),
+  email: contacts.email,
+  address: { "@type": "PostalAddress", streetAddress: "вул. Антоновича, 31", addressLocality: "Львів", addressCountry: "UA" },
+  sameAs: [contacts.instagram, contacts.facebook],
+};
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+};
+---
+<Base lang="uk" title="Курси програмування онлайн з 7 років — STUDENTO Academy" description="Живі онлайн-заняття з викладачем у групах до 8 осіб: Scratch, Minecraft і Roblox для дітей, Python, Java, Frontend для підлітків і дорослих. Перше заняття безоплатне.">
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(org)} />
+    <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+  </Fragment>
+  <Header slot="header" />
+  <Hero />
+  <Catalog />
+  <Trial />
+  <Format />
+  <Team />
+  <Mission />
+  <Faq />
+  <Contacts />
+  <Fragment slot="footer">
+    <Footer />
+    <MobileBar />
+  </Fragment>
+</Base>

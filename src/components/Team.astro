@@ -1,0 +1,44 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { founder, team, FUTURE } from "../data/content";
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const src = (n: string, s: number) => `${base}img/team/${n}-${s}.webp`;
+---
+<section id="team" class="section team" data-rec="R-006" aria-labelledby="team-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="team-title" class="h2">Викладачі</h2>
+      <p class="section-head__text">Команда з 10 людей: викладачі-практики, менеджерка освітніх проєктів і засновник академії.</p>
+    </div>
+    <div class="team__grid">
+      <figure class="founder">
+        <img class="founder__photo" src={src(founder.img, 640)} srcset={`${src(founder.img, 400)} 400w, ${src(founder.img, 640)} 640w`} sizes="(min-width: 1024px) 420px, 100vw" width="640" height="640" alt={`${founder.name}, засновник STUDENTO Academy`} loading="lazy" decoding="async" />
+        <figcaption>
+          <p class="founder__name">{founder.name}</p>
+          <p class="founder__role">{founder.role}. Викладає: {founder.courses}</p>
+          <blockquote class="founder__quote"><p>«{founder.quote}»</p></blockquote>
+          <FutureLink note={FUTURE} class="fl-text">Про засновника</FutureLink>
+        </figcaption>
+      </figure>
+      <div class="team__list-wrap">
+        <ul class="people">
+          {team.map((p) => (
+            <li class="person">
+              {p.img ? (
+                <img class="person__photo" src={src(p.img, 96)} srcset={`${src(p.img, 96)} 1x, ${src(p.img, 192)} 2x`} width="64" height="64" alt="" loading="lazy" decoding="async" />
+              ) : (
+                <span class="person__photo person__photo--initials" aria-hidden="true" title="фото викладача">{p.initials}</span>
+              )}
+              <div class="person__body">
+                <p class="person__name">{p.name}</p>
+                <p class="person__courses">{p.courses}</p>
+              </div>
+              {p.exp && <p class="person__exp">{p.exp}</p>}
+            </li>
+          ))}
+        </ul>
+        <p class="team__all"><FutureLink note={FUTURE} class="fl-text">Усі викладачі</FutureLink></p>
+      </div>
+    </div>
+  </div>
+</section>

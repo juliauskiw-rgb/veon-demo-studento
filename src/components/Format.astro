@@ -1,0 +1,55 @@
+---
+const months = [1, 2, 3, 4, 5, 6, 7];
+const lessons = [1, 2, 3, 4, 5];
+const seats = [1, 2, 3, 4, 5, 6, 7, 8];
+---
+<section id="format" class="section format" data-rec="R-005" aria-labelledby="format-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="format-title" class="h2">Формат навчання</h2>
+      <p class="section-head__text">Живі онлайн-заняття з викладачем і записи уроків. Групи до 8 осіб або індивідуально.</p>
+    </div>
+
+    <div class="facts">
+      <div class="fact" data-fill>
+        <p class="fact__value">4–7 <span>місяців</span></p>
+        <p class="fact__label">триває курс</p>
+        <ol class="meter meter--months" aria-hidden="true">
+          {months.map((m) => <li class={m >= 4 ? "is-on" : ""} style={`--d:${(m - 1) * 40}ms`}><span>{m}</span></li>)}
+        </ol>
+      </div>
+      <div class="fact" data-fill>
+        <p class="fact__value">5 <span>занять</span></p>
+        <p class="fact__label">у кожному модулі</p>
+        <ol class="meter meter--lessons" aria-hidden="true">
+          {lessons.map((m) => <li class="is-on" style={`--d:${(m - 1) * 40}ms`}><span>{m}</span></li>)}
+        </ol>
+      </div>
+      <div class="fact" data-fill>
+        <p class="fact__value">до 8 <span>у групі</span></p>
+        <p class="fact__label">або індивідуально</p>
+        <ol class="meter meter--seats" aria-hidden="true">
+          {seats.map((m) => <li class="is-on" style={`--d:${(m - 1) * 40}ms`}><span>{m}</span></li>)}
+        </ol>
+      </div>
+    </div>
+
+    <div class="format__bottom">
+      <ul class="format__outcomes">
+        <li><strong>Живі заняття і записи</strong><span>Заняття з викладачем онлайн, до записів можна повернутися.</span></li>
+        <li><strong>Сертифікат і портфоліо</strong><span>Після курсу — сертифікат STUDENTO Academy і портфоліо власних проєктів.</span></li>
+      </ul>
+      <div class="price">
+        <h3 class="price__title">Вартість</h3>
+        <p class="price__value">2690 <span>грн/міс</span></p>
+        <ul class="price__terms">
+          <li>Розстрочка без переплат</li>
+          <li>Оплата онлайн</li>
+          <li>Бронювання місця, якщо старт протягом місяця</li>
+          <li>Перше заняття — безоплатне</li>
+        </ul>
+        <a class="btn btn--primary" href="#trial">Записатися на пробне</a>
+      </div>
+    </div>
+  </div>
+</section>

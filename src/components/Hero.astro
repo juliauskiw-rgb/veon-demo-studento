@@ -1,0 +1,43 @@
+---
+import Icon from "./Icon.astro";
+import { groups, contacts } from "../data/content";
+const ticks = ["7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "дорослі"];
+---
+<section id="hero" class="hero" data-rec="R-001,R-008" aria-labelledby="hero-title">
+  <div class="container hero__top">
+    <h1 id="hero-title" class="hero__title">Програмування онлайн з 7 років — від першої гри до власного проєкту</h1>
+    <div class="hero__lead">
+      <p class="hero__sentence">Перше заняття безоплатне&nbsp;— підберемо курс за віком і рівнем.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary btn--lg" href="#trial">Записатися на пробне</a>
+        <a class="btn btn--outline btn--lg" href={contacts.telegram} rel="noopener" target="_blank"><Icon name="telegram" />Написати в Telegram</a>
+      </div>
+    </div>
+  </div>
+  <div class="age-band">
+    <div class="container age-band__inner">
+      <div class="age-scale" aria-hidden="true">
+        <span class="age-scale__line"></span>
+        <ol class="age-scale__ticks">
+          {ticks.map((t) => <li data-t={t}></li>)}
+        </ol>
+      </div>
+      <ul class="age-segments" aria-label="Оберіть вік">
+        {groups.map((g, i) => (
+          <li class={`age-seg age-seg--${g.id}`} style={`--i:${i}`}>
+            <a href={`#group-${g.id}`} data-group={g.id} class="age-seg__link">
+              <span class="age-seg__mark" aria-hidden="true"></span>
+              <span class="age-seg__age">{g.age}</span>
+              <span class="age-seg__text">
+                <span class="age-seg__label">{g.label}</span>
+                <span class="age-seg__courses">{g.courses}</span>
+              </span>
+              <span class="age-seg__go" aria-hidden="true"><Icon name="arrow" /></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="age-band__note">Онлайн по всій Україні, офлайн у Львові</p>
+    </div>
+  </div>
+</section>

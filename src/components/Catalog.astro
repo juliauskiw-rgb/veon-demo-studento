@@ -1,0 +1,103 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { groups, kidsCourses, teensCourses, adultTracks, FUTURE } from "../data/content";
+const axis = [7, 8, 9, 10, 11, 12, 13, 14];
+---
+<section id="catalog" class="section catalog" data-rec="R-003" aria-labelledby="catalog-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="catalog-title" class="h2">Курси за віком</h2>
+      <p class="section-head__text">18 курсів: від першої гри у 7 років до професійних напрямів. Оберіть свій відрізок шкали.</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Групи курсів" data-tabs>
+      {groups.map((g, i) => (
+        <button class="tab" role="tab" type="button" id={`tab-${g.id}`} aria-controls={`group-${g.id}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1} data-group={g.id}>
+          <span class="tab__age">{g.age}</span>
+          {g.id !== "adults" && <span class="tab__label">{g.label}</span>}
+        </button>
+      ))}
+      <span class="tabs__marker" aria-hidden="true"></span>
+    </div>
+
+    <div class="panels">
+      <div class="panel panel--kids" id="group-kids" role="tabpanel" aria-labelledby="tab-kids" tabindex="-1">
+        <h3 class="panel__title">Діти 7–12 років</h3>
+        <div class="kids" data-fill>
+          <div class="kids__axis" aria-hidden="true">
+            <span class="kids__axis-name">Вік</span>
+            <ol>{axis.map((a) => <li data-t={a}></li>)}</ol>
+          </div>
+          {kidsCourses.map((c, i) => (
+            <article class="kid-row">
+              <div class="kid-row__head">
+                <h4 class="kid-row__name">{c.name}</h4>
+                <p class="kid-row__age">{c.from}–{c.to} років</p>
+              </div>
+              <div class="kid-row__track" aria-hidden="true">
+                <span class="kid-row__bar" style={`--from:${c.from - 6};--to:${c.to - 5};--d:${i * 40}ms`}></span>
+              </div>
+              <p class="kid-row__text">{c.text}</p>
+              <div class="kid-row__actions">
+                <a class="link-cta" href="#trial">Записатися на пробне</a>
+                <FutureLink note={FUTURE} class="fl-text">Детальніше про курс</FutureLink>
+              </div>
+            </article>
+          ))}
+        </div>
+        <aside class="camp" aria-labelledby="camp-title">
+          <div class="camp__main">
+            <h4 id="camp-title" class="camp__title">IT-табір «IT пригода у світі Scratch»</h4>
+            <p class="camp__age">8–12 років</p>
+          </div>
+          <dl class="camp__facts">
+            <div><dt>Заняття</dt><dd>7 занять по 1 годині</dd></div>
+            <div><dt>Група</dt><dd>до 10 дітей</dd></div>
+            <div><dt>Вартість</dt><dd>990 грн за курс</dd></div>
+            <div><dt>Дати</dt><dd>уточнюйте в Telegram або телефоном</dd></div>
+          </dl>
+          <FutureLink note={FUTURE} class="fl-text">Детальніше про табір</FutureLink>
+        </aside>
+      </div>
+
+      <div class="panel panel--teens" id="group-teens" role="tabpanel" aria-labelledby="tab-teens" tabindex="-1">
+        <h3 class="panel__title">Підлітки з 13 років</h3>
+        <ul class="index">
+          {teensCourses.map((c) => (
+            <li class="index-row">
+              <h4 class="index-row__name">{c.name}</h4>
+              <p class="index-row__age">{c.age}</p>
+              {c.text && <p class="index-row__text">{c.text}</p>}
+              <FutureLink note={FUTURE} class="fl-text index-row__more">Детальніше</FutureLink>
+            </li>
+          ))}
+        </ul>
+        <div class="panel__cta">
+          <a class="btn btn--primary" href="#trial">Записатися на пробне</a>
+          <p>Не знаєте, яку мову обрати? Пробне заняття допоможе визначитися з напрямом.</p>
+        </div>
+      </div>
+
+      <div class="panel panel--adults" id="group-adults" role="tabpanel" aria-labelledby="tab-adults" tabindex="-1">
+        <h3 class="panel__title">Дорослі: навчання з нуля</h3>
+        <div class="tracks">
+          {adultTracks.map((t) => (
+            <div class="track">
+              <h4 class="track__name">{t.name}</h4>
+              <p class="track__text">{t.text}</p>
+              <ul class="track__list">
+                {t.courses.map((c) => <li><span>{c.name}</span><span class="track__age">{c.age}</span></li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <div class="panel__cta">
+          <a class="btn btn--primary" href="#trial">Записатися на пробне</a>
+          <p>Курс триває 4–7 місяців, результат — сертифікат і портфоліо проєктів.</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="catalog__all"><FutureLink note={FUTURE} class="fl-text">Усі курси</FutureLink></p>
+  </div>
+</section>

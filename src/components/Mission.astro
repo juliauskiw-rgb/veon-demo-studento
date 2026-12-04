@@ -1,0 +1,35 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { timeline, FUTURE } from "../data/content";
+---
+<section id="mission" class="section field field--deep mission" data-rec="R-006" aria-labelledby="mission-title">
+  <div class="container">
+    <h2 id="mission-title" class="h2 mission__h2">Місія і соціальні програми</h2>
+    <blockquote class="mission__quote">
+      <p>Допомогти дітям і дорослим перейти від пасивного споживання цифрового середовища до створення власних проєктів.</p>
+    </blockquote>
+
+    <div class="years-wrap" data-fill>
+    <span class="years__line" aria-hidden="true"></span>
+    <ol class="years" aria-label="Історія академії">
+      {timeline.map((t, i) => (
+        <li class="years__item" style={`--d:${i * 40}ms`}>
+          <span class="years__year">{t.year}</span>
+          <span class="years__text">{t.text}</span>
+        </li>
+      ))}
+    </ol>
+    </div>
+
+    <ul class="numbers">
+      <li><span class="numbers__n">400+</span><span class="numbers__t">студентів щомісяця навчаються онлайн</span></li>
+      <li><span class="numbers__n">47</span><span class="numbers__t">ветеранів пройшли безкоштовне навчання з 2023 року</span></li>
+      <li><span class="numbers__n">3</span><span class="numbers__t">ветерани працевлаштовані в ІТ</span></li>
+    </ul>
+    <p class="mission__note">Академія також підтримує дітей-сиріт і дітей, що постраждали від війни. Про програму для ветеранів можна запитати в Telegram або телефоном.</p>
+    <p class="mission__links">
+      <FutureLink note={FUTURE} class="fl-text">Історія та досягнення</FutureLink>
+      <FutureLink note={FUTURE} class="fl-text">Соціальні програми</FutureLink>
+    </p>
+  </div>
+</section>

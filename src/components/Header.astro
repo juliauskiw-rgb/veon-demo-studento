@@ -1,0 +1,36 @@
+---
+import Icon from "./Icon.astro";
+import { nav, contacts } from "../data/content";
+---
+<header class="site-header" data-rec="R-002">
+  <div class="container site-header__inner">
+    <a class="wordmark" href="#top" aria-label="STUDENTO Academy, на початок сторінки">
+      <span class="wordmark__dot" aria-hidden="true"></span><span>STUDENTO ACADEMY</span>
+    </a>
+    <nav class="site-nav" aria-label="Розділи сторінки">
+      <ul>
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="site-header__actions">
+      <a class="site-header__phone" href={contacts.phones[0].href}>{contacts.phones[0].label}</a>
+      <a class="btn btn--primary btn--sm" href="#trial"><span class="only-wide">Пробне заняття</span><span class="only-narrow">Пробне</span></a>
+      <details class="menu">
+        <summary class="menu__toggle" aria-label="Меню">
+          <span class="menu__bars" aria-hidden="true"><span></span><span></span></span>
+        </summary>
+        <div class="menu__panel">
+          <nav aria-label="Меню">
+            <ul class="menu__list">
+              {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+            </ul>
+          </nav>
+          <div class="menu__contacts">
+            <a class="btn btn--accent btn--block" href={contacts.telegram} rel="noopener" target="_blank"><Icon name="telegram" /> Написати в Telegram</a>
+            {contacts.phones.map((p) => <a class="menu__phone" href={p.href}><Icon name="phone" />{p.label}</a>)}
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>

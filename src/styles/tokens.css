@@ -1,0 +1,64 @@
+/* Hallmark · shape: single page on one growth scale · genre: modern-minimal · theme: custom · job: book · idea: "Шкала росту: навчання в STUDENTO як шлях, який можна виміряти, від 7 років до професії; кожен факт академії стоїть на шкалі, а шкала веде до запису" · vibe: "денний, точний, інженерний, теплий, без неону"
+ * paper: #F3F5EF · accent: #72F0A9 · display: Geologica · body: IBM Plex Sans · hero: typographic H1 on the left axis, one sentence, primary button and Telegram, a green age-scale band below with three age segments that open the catalog · nav: light sticky bar, wordmark, six anchors, phone and trial button; burger on phones · footer: green contacts block, then a thin light strip with future-page links · imagery: client photos · signature: one scale through the page, age in the hero, course bars in the catalog, months and seats in the format, years in the mission
+ * axes: light-tinted/geometric-grotesk/mint-signal · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: E, the scale gives each block the same measurable form instead of cards */
+/* Client design tokens from design/concept.md (veon-concept: colors, fonts). */
+:root {
+  --color-bg: #F3F5EF;
+  --color-surface: #E3EBE1;
+  --color-text: #13231B;
+  --color-muted: #4A5A51;
+  --color-primary: #0E4A33;
+  --color-primary-deep: #0A3926;
+  --color-accent: #72F0A9;
+  --color-white: #FBFDFA; /* concept on-primary #FFFFFF, tinted toward the paper hue (Hallmark 7b); contrast on #0E4A33 stays above 10:1 */
+  --color-accent-ink: #0E4A33;
+  --color-on-field-muted: #B9D4C4;
+  --color-border: #6F7F75;
+  --color-rule: #B9C6BC;
+  --color-rule-field: #2E6A4F;
+  --color-focus: #0E4A33;
+  --color-focus-field: #72F0A9;
+
+  --font-display: "Geologica Variable", "Geologica", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, sans-serif;
+
+  --fs-14: 0.875rem;
+  --fs-16: 1rem;
+  --fs-20: 1.25rem;
+  --fs-25: 1.5625rem;
+  --fs-40: clamp(1.875rem, 1.2rem + 2.2vw, 2.5rem);
+  --fs-h1: clamp(2.25rem, 1rem + 4.2vw, 4.5rem);
+  --fs-h1-xs: 1.875rem;
+  --fs-big: clamp(2.5rem, 1.4rem + 3.6vw, 4.5rem);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 40px;
+  --space-7: 64px;
+  --space-8: 96px;
+  --space-9: 144px;
+  --hero-top: clamp(32px, 2rem + 4vw, 96px);
+  --hero-lead-gap: clamp(24px, 1rem + 2vw, 40px);
+  --hero-band-gap: clamp(32px, 1rem + 4vw, 72px);
+  --head-gap: clamp(32px, 1rem + 3vw, 64px);
+  --section-y: clamp(64px, 3rem + 6vw, 144px);
+
+  --radius: 6px;
+  --radius-lg: 10px;
+  --header-h: 72px;
+  --bar-h: 64px;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  --dur-fast: 120ms;
+  --dur: 220ms;
+  --dur-switch: 320ms;
+  --dur-fill: 500ms;
+  --dur-unfold: 700ms;
+  --space: clamp(20px, 5vw, 80px);
+  --container: 1280px;
+}
+@media (max-width: 1023px) { :root { --header-h: 60px; } }

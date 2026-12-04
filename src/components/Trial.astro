@@ -1,0 +1,57 @@
+---
+import Icon from "./Icon.astro";
+import { contacts, FORM_NOTE } from "../data/content";
+const steps = ["Залишаєте заявку", "обираємо курс", "безоплатний пробний урок", "початок навчання"];
+---
+<section id="trial" class="section field trial" data-rec="R-004" aria-labelledby="trial-title">
+  <div class="container trial__grid">
+    <div class="trial__intro">
+      <h2 id="trial-title" class="h2 h2--big">Перше заняття&nbsp;— безоплатне</h2>
+      <p class="trial__how">Як записатися на пробне заняття:</p>
+      <ol class="steps">
+        {steps.map((s, i) => (
+          <li><span>{s}</span>{i < steps.length - 1 && <span class="steps__arrow" aria-hidden="true"><Icon name="arrow" size={18} /></span>}</li>
+        ))}
+      </ol>
+      <p class="trial__note">Дізнайтеся вже на першому занятті, чи підходить курс вам або вашій дитині.</p>
+    </div>
+
+    <div class="trial__channels">
+      <a class="btn btn--accent btn--lg btn--block" href={contacts.telegram} rel="noopener" target="_blank"><Icon name="telegram" />Написати в Telegram</a>
+      <ul class="trial__phones">
+        {contacts.phones.map((p) => <li><a class="big-phone" href={p.href}><Icon name="phone" size={22} />{p.label}</a></li>)}
+        <li><a class="trial__mail" href={`mailto:${contacts.email}`}><Icon name="mail" />{contacts.email}</a></li>
+      </ul>
+
+      <form class="trial-form" aria-labelledby="form-title" data-demo-form novalidate>
+        <p id="form-title" class="trial-form__title">Або залиште заявку</p>
+        <div class="trial-form__row">
+          <div class="field-group">
+            <label for="f-name">Ім'я</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" />
+          </div>
+          <div class="field-group">
+            <label for="f-phone">Телефон</label>
+            <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+380" />
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="f-who">Для кого <span class="field-group__opt">(необов'язково)</span></label>
+          <select id="f-who" name="who">
+            <option value="">Оберіть</option>
+            <option>Дитина 7–12 років</option>
+            <option>Підліток 13+</option>
+            <option>Дорослий</option>
+          </select>
+        </div>
+        <div class="trial-form__submit">
+          <span class="btn btn--disabled future-link" role="button" aria-disabled="true" tabindex="0" aria-describedby="form-note">
+            Надіслати заявку
+            <span class="future-link__note" aria-hidden="true">{FORM_NOTE}</span>
+          </span>
+          <p id="form-note" class="trial-form__note">{FORM_NOTE}. Поки що — Telegram або телефон вище.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
